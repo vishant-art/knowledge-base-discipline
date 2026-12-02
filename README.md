@@ -12,6 +12,16 @@ git clone https://github.com/vishant-art/knowledge-base-discipline ~/.claude/ski
 
 Start a new Claude Code session and the skill loads. To use it in one project only, clone it into that project's `.claude/skills/` folder.
 
+## Needs
+
+Nothing to install. A folder of markdown files is enough; Obsidian is optional.
+
+## First run
+
+Say to Claude: "Set up a knowledge base for this project using knowledge-base-discipline."
+
+You should see a `wiki/` folder with `_index.md` (a "Doing X? Open Y" table), `clients/`, `howto/`, `research/`, `standards/` and `archive/`, plus a short state file. At the end of the session, ask "update the state file" and it is overwritten, not appended.
+
 ## Inside
 
 - `SKILL.md`: the method and the rules, with the reason for each.

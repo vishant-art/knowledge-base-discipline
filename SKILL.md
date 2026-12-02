@@ -15,7 +15,7 @@ Claude Code forgets everything between sessions. What carries over is what you w
 - End of a session: updating state so the next session can start cold.
 - When the wiki has grown and sessions keep reading too much of it.
 
-Pair it with the `verify-before-claim` skill, whose step 2 reads what this skill writes.
+Pair it with the [`verify-before-claim`](https://github.com/vishant-art/verify-before-claim) skill, whose step 2 reads what this skill writes.
 
 ## The layout
 
@@ -33,7 +33,7 @@ memory/
   MEMORY.md              # the map: one line per topic, points into the wiki
 ```
 
-The memory index (the file Claude Code loads every session) is a map. It is never the store. Each line names a topic and points to the page that holds it.
+The memory index (the file Claude Code loads every session: your `CLAUDE.md`, or `MEMORY.md` if you use Claude Code's auto memory, which keeps it under `~/.claude/projects/<project>/memory/`) is a map. It is never the store. Each line names a topic and points to the page that holds it.
 
 Why: the memory index is loaded into every chat, so every line costs tokens in every session. Long notes there crowd out the work. Pages in the wiki cost nothing until opened.
 
@@ -109,7 +109,7 @@ Why: old pages left in place get read and followed. Deleted pages lose the reaso
 - A private wiki that sits inside a repo with a shared remote must never be committed. Add it to `.gitignore`, or keep it outside the repo. A wiki holds commercial notes, disputes and client data.
 - No keys or tokens in the wiki or the memory index. Store them in env vars or a password manager and write down only where they live.
 - Take a backup before reorganising: `tar czf wiki-backup-<date>.tar.gz wiki/`.
-- Before publishing anything derived from the wiki, run the `client-data-leak-scan` skill over it.
+- Before publishing anything derived from the wiki, run the [`client-data-leak-scan`](https://github.com/vishant-art/client-data-leak-scan) skill over it.
 
 ## Common traps
 
